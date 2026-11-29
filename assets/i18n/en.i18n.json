@@ -1,0 +1,81 @@
+{
+  "common": {
+    "appName": "Komandor Start",
+    "retry": "Retry",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "openStore": "Update",
+    "noConnection": "No connection",
+    "language": "Language"
+  },
+  "errors": {
+    "network": "No internet connection",
+    "unauthorized": "Session expired. Please sign in again",
+    "forbidden": "Access denied",
+    "validation": "Please check your input",
+    "server": "Server error. Try again later",
+    "unknown": "Something went wrong",
+    "tapToCopyDetails": "Tap to copy error JSON",
+    "detailsCopied": "Error details copied"
+  },
+  "auth": {
+    "loginTitle": "Authorization",
+    "loginSubtitle": "Sign in to enjoy all the benefits of the service",
+    "username": "Email or phone number",
+    "password": "Password",
+    "usernameRequired": "Enter email or phone number",
+    "passwordRequired": "Enter password",
+    "passwordMinLength": "At least 6 characters",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordComingSoon": "Password recovery coming soon",
+    "name": "Name",
+    "nameRequired": "Enter name",
+    "email": "Email",
+    "emailRequired": "Enter email",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "createAccount": "Create account",
+    "haveAccount": "Already have an account? Sign in",
+    "signUpTitle": "Sign up",
+    "signUpSubtitle": "Create an account (mock UI, no server call)",
+    "signUp": "Sign up",
+    "signUpComingSoon": "Registration coming soon",
+    "invalidCredentials": "Invalid email/phone or password",
+    "demoLogin": "Demo login (dev)"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "getStarted": "Get started",
+    "slide1Title": "Tickets in one place",
+    "slide1Body": "Buy and keep your tickets in a single app",
+    "slide2Title": "Fast entry",
+    "slide2Body": "Show a QR code at the door — no paper, no queue",
+    "slide3Title": "Never miss an event",
+    "slide3Body": "Get reminders for events you care about"
+  },
+  "forceUpdate": {
+    "title": "Update required",
+    "message": "Please install the latest version to continue",
+    "action": "Update in App Store"
+  },
+  "maintenance": {
+    "title": "Service unavailable",
+    "message": "We are working on it. Please try again later"
+  },
+  "home": {
+    "title": "Home",
+    "subtitle": "FSD foundation is ready",
+    "flavor": "Environment: {flavor}",
+    "openLogs": "Talker logs",
+    "openExampleList": "Open ExampleList",
+    "sessionAnonymous": "Session: anonymous",
+    "sessionActive": "Session: access={token}…",
+    "sessionLoading": "Session: loading",
+    "sessionError": "Session error: {error}"
+  },
+  "exampleList": {
+    "title": "ExampleList",
+    "itemTapped": "Selected: {title}"
+  }
+}

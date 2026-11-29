@@ -1,0 +1,20 @@
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.dart"
+      run: dart format --set-exit-if-changed {staged_files}
+
+    analyze:
+      run: flutter analyze --fatal-infos --fatal-warnings
+
+    fsd:
+      run: flutter test test/architecture/fsd_import_test.dart
+
+pre-push:
+  commands:
+    test:
+      run: flutter test
+
+    analyze:
+      run: flutter analyze --fatal-infos --fatal-warnings

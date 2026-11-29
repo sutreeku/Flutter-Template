@@ -1,0 +1,81 @@
+{
+  "common": {
+    "appName": "Komandor Start",
+    "retry": "Повторить",
+    "ok": "OK",
+    "cancel": "Отмена",
+    "openStore": "Обновить",
+    "noConnection": "Нет соединения",
+    "language": "Язык"
+  },
+  "errors": {
+    "network": "Нет соединения с интернетом",
+    "unauthorized": "Сессия истекла. Войдите снова",
+    "forbidden": "Недостаточно прав",
+    "validation": "Проверьте введённые данные",
+    "server": "Ошибка сервера. Попробуйте позже",
+    "unknown": "Что-то пошло не так",
+    "tapToCopyDetails": "Нажмите, чтобы скопировать JSON ошибки",
+    "detailsCopied": "Детали ошибки скопированы"
+  },
+  "auth": {
+    "loginTitle": "Авторизация",
+    "loginSubtitle": "Войдите, чтобы пользоваться всеми преимуществами сервиса",
+    "username": "Email или номер телефона",
+    "password": "Пароль",
+    "usernameRequired": "Введите email или номер телефона",
+    "passwordRequired": "Введите пароль",
+    "passwordMinLength": "Минимум 6 символов",
+    "forgotPassword": "Забыли пароль?",
+    "forgotPasswordComingSoon": "Восстановление пароля скоро будет доступно",
+    "name": "Имя",
+    "nameRequired": "Введите имя",
+    "email": "Email",
+    "emailRequired": "Введите email",
+    "signIn": "Войти",
+    "signOut": "Выйти",
+    "createAccount": "Создать аккаунт",
+    "haveAccount": "Уже есть аккаунт? Войти",
+    "signUpTitle": "Регистрация",
+    "signUpSubtitle": "Создайте аккаунт (макет, без отправки на сервер)",
+    "signUp": "Зарегистрироваться",
+    "signUpComingSoon": "Регистрация скоро будет доступна",
+    "invalidCredentials": "Неверный email/телефон или пароль",
+    "demoLogin": "Демо-вход (dev)"
+  },
+  "onboarding": {
+    "skip": "Пропустить",
+    "next": "Далее",
+    "getStarted": "Начать",
+    "slide1Title": "Билеты под рукой",
+    "slide1Body": "Покупайте и храните билеты в одном приложении",
+    "slide2Title": "Быстрый вход",
+    "slide2Body": "Показывайте QR-код на входе — без очередей и бумаг",
+    "slide3Title": "Не пропустите события",
+    "slide3Body": "Получайте напоминания о любимых мероприятиях"
+  },
+  "forceUpdate": {
+    "title": "Требуется обновление",
+    "message": "Установите новую версию приложения, чтобы продолжить",
+    "action": "Обновить в App Store"
+  },
+  "maintenance": {
+    "title": "Сервис недоступен",
+    "message": "Мы уже работаем над этим. Попробуйте позже"
+  },
+  "home": {
+    "title": "Главная",
+    "subtitle": "FSD foundation готов",
+    "flavor": "Окружение: {flavor}",
+    "openLogs": "Логи Talker",
+    "openExampleList": "Открыть ExampleList",
+    "sessionAnonymous": "Сессия: гость",
+    "sessionActive": "Сессия: access={token}…",
+    "sessionLoading": "Сессия: загрузка",
+    "sessionError": "Ошибка сессии: {error}"
+  },
+  "exampleList": {
+    "title": "ExampleList",
+    "itemTapped": "Выбрано: {title}"
+  }
+}

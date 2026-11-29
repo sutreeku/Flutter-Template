@@ -1,0 +1,4 @@
+FLUTTER_TARGET=lib/main_prod.dart
+PRODUCT_BUNDLE_IDENTIFIER=com.example.komandor.start
+DISPLAY_NAME=Командор.Старт
+ASSET_PREFIX=prod

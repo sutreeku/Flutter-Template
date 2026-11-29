@@ -1,0 +1,25 @@
+targets:
+  $default:
+    builders:
+      riverpod_generator:
+        generate_for:
+          - lib/features/**.dart
+          - lib/app/**.dart
+          - lib/shared/api/dio_provider.dart
+          - lib/shared/api/rest_client_provider.dart
+          - lib/shared/logging/**.dart
+          - lib/shared/network/**.dart
+          - lib/shared/ui/**.dart
+          - lib/shared/config/**.dart
+          - lib/shared/storage/**.dart
+
+      retrofit_generator:
+        generate_for:
+          - lib/shared/api/generated/mobile/**.dart
+
+      json_serializable:
+        generate_for:
+          - lib/shared/api/generated/mobile/models/**.dart
+        options:
+          explicit_to_json: true
+          field_rename: none

@@ -1,0 +1,15 @@
+{
+  "FLAVOR": "dev",
+  "API_BASE_URL": "https://api.dev.start.sm-komandor.ru",
+  "KEYCLOAK_AUTH_URL": "https://auth.solutionfactory.ru/realms/Tomcell",
+  "KEYCLOAK_CLIENT_ID": "UserClient",
+  "KEYCLOAK_SCOPE": "openid",
+  "KEYCLOAK_REDIRECT_URL": "com.example.komandor.start://login-callback",
+  "STORE_URL": "https://apps.apple.com",
+  "ENABLE_FIREBASE": "true",
+  "ENABLE_ANALYTICS": "true",
+  "ENABLE_CRASHLYTICS": "false",
+  "ENABLE_AMPLITUDE": "false",
+  "AMPLITUDE_API_KEY": "",
+  "APP_DISPLAY_NAME": "Командор.Старт Dev"
+}

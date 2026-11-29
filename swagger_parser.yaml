@@ -1,0 +1,14 @@
+swagger_parser:
+  schema_path: lib/shared/api/openapi/mobile.openapi.json
+  output_directory: lib/shared/api/generated
+
+  generation:
+    root_api_class_name: MobileApi
+    http_client: retrofit
+    serializer: json_serializable
+
+    prune_unused_models: true
+
+    operation_filters:
+      include_tags:
+        - Mobile
