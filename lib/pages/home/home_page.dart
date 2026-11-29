@@ -35,11 +35,11 @@ class HomePage extends ConsumerWidget {
               },
               icon: const Icon(Icons.bug_report_outlined),
             ),
-          IconButton(
-            tooltip: t.auth.signOut,
-            onPressed: () => ref.read(authSessionProvider.notifier).clear(),
-            icon: const Icon(Icons.logout),
-          ),
+          // IconButton(
+          //   tooltip: t.auth.signOut,
+          //   onPressed: () => ref.read(authSessionProvider.notifier).clear(),
+          //   icon: const Icon(Icons.logout),
+          // ),
         ],
       ),
       body: Padding(
