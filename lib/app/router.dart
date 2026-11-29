@@ -53,10 +53,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
               final tokens = session.asData?.value;
               final authenticated = tokens != null && tokens.hasAccessToken;
+              final shouldStayOnAuth = location == _authRoute;
 
               final onboardingDone = onboarding.asData?.value ?? false;
 
-              if (!authenticated) {
+              if (!authenticated || shouldStayOnAuth) {
                 return location == _authRoute ? null : _authRoute;
               }
 

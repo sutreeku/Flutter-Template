@@ -1,11 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:komandor_start/features/auth/data/auth_interceptor.dart';
-import 'package:komandor_start/features/auth/data/keycloak_auth_client.dart';
 import 'package:komandor_start/features/auth/data/token_storage.dart';
 import 'package:komandor_start/features/auth/domain/auth_tokens.dart';
-import 'package:komandor_start/shared/config/env_config.dart';
-import 'package:komandor_start/shared/config/flavor.dart';
+import 'package:komandor_start/shared/api/generated/mobile_api.dart';
 import 'package:komandor_start/shared/storage/secure_storage.dart';
 import 'package:talker/talker.dart';
 
@@ -71,26 +69,26 @@ void main() {
     refreshDio.httpClientAdapter = _Adapter(onFetch: handle);
 
     final talker = Talker();
-    const env = EnvConfig(
-      flavor: Flavor.dev,
-      apiBaseUrl: 'https://example.com',
-      keycloakAuthUrl: 'https://example.com',
-      keycloakClientId: 'client',
-      keycloakScope: 'openid',
-      keycloakRedirectUrl: 'app://login-callback',
-      storeUrl: 'https://apps.apple.com',
-      enableFirebase: false,
-      enableAnalytics: false,
-      enableCrashlytics: false,
-      enableAmplitude: false,
-      amplitudeApiKey: '',
-      appDisplayName: 'Test',
-    );
+    // const env = EnvConfig(
+    //   flavor: Flavor.dev,
+    //   apiBaseUrl: 'https://example.com',
+    //   keycloakAuthUrl: 'https://example.com',
+    //   keycloakClientId: 'client',
+    //   keycloakScope: 'openid',
+    //   keycloakRedirectUrl: 'app://login-callback',
+    //   storeUrl: 'https://apps.apple.com',
+    //   enableFirebase: false,
+    //   enableAnalytics: false,
+    //   enableCrashlytics: false,
+    //   enableAmplitude: false,
+    //   amplitudeApiKey: '',
+    //   appDisplayName: 'Test',
+    // );
 
     dio.interceptors.add(
       AuthInterceptor(
         tokenStorage: storage,
-        authClient: KeycloakAuthClient(dio: refreshDio, env: env),
+        authClient: MobileApi(refreshDio),
         talker: talker,
         dio: dio,
       ),

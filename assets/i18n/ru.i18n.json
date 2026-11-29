@@ -39,7 +39,9 @@
     "accountCreated": "Учётка создана",
     "completeProfileDescription": "Остался один шаг — заполнить профиль.\nБез ваших данных выйти на смену нельзя.",
     "completeProfile": "Заполнить профиль",
-    "later": "Позже"
+    "later": "Позже",
+
+    "logout": "Выйти"
   },
   "onboarding": {
     "skip": "Пропустить",

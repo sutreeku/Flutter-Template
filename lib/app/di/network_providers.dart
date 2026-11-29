@@ -5,7 +5,6 @@ import 'package:komandor_start/shared/api/generated/mobile_api.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:komandor_start/features/auth/auth_providers.dart';
 import 'package:komandor_start/features/auth/data/auth_interceptor.dart';
-import 'package:komandor_start/features/auth/data/keycloak_auth_client.dart';
 import 'package:komandor_start/shared/api/api_error_mapper.dart';
 import 'package:komandor_start/shared/api/app_exception.dart';
 import 'package:komandor_start/shared/config/env_providers.dart';
@@ -48,12 +47,14 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  final authClient = KeycloakAuthClient(dio: refreshDio, env: env);
+  // final authClient = KeycloakAuthClient(dio: refreshDio, env: env);
+
+  final refreshApi = MobileApi(refreshDio);
 
   dio.interceptors.addAll([
     AuthInterceptor(
       tokenStorage: tokenStorage,
-      authClient: authClient,
+      authClient: refreshApi,
       talker: talker,
       dio: dio,
       onSessionExpired: () => ref.read(authSessionProvider.notifier).clear(),

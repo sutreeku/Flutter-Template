@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:komandor_start/app/di/network_providers.dart';
+import 'package:komandor_start/features/auth/auth_providers.dart';
+import 'package:komandor_start/features/auth/domain/auth_tokens.dart';
 import 'package:komandor_start/pages/auth/lib/auth_secret_generator.dart';
 import 'package:komandor_start/shared/api/api_error_mapper.dart';
 import 'package:komandor_start/shared/api/app_exception.dart';
@@ -189,6 +191,37 @@ class ChallengeNotifier extends Notifier<AsyncState<ChallengeState>> {
     });
   }
 
+  Future<void> _completeChallenge() async {
+    final token = ref.read(authProvider).token;
+    final challengeId = state.data.challengeId;
+
+    await _api.mobile
+        .finishMobileCallAuthMobileCallChallengesChallengeIdCompletePost(
+          challengeId: challengeId,
+          body: MobileCallTokenRequest$Request(token: token),
+        )
+        .then((response) async {
+          ref.read(authProvider.notifier).setStep(AuthStep.accountCreated);
+          await ref
+              .read(authSessionProvider.notifier)
+              .setTokens(
+                AuthTokens(
+                  accessToken: response.accessToken,
+                  refreshToken: response.refreshToken,
+                ),
+              );
+        })
+        .onError((error, _) {
+          if (_isDisposed || error == null) return;
+
+          state = AsyncState(
+            data: const ChallengeState(),
+            error: const ApiErrorMapper().map(error),
+          );
+        });
+    ;
+  }
+
   Future<void> _checkStatus(int attemptId) async {
     if (!_isPolling ||
         _isDisposed ||
@@ -222,7 +255,8 @@ class ChallengeNotifier extends Notifier<AsyncState<ChallengeState>> {
           }
 
           if (response.status == MobileCallStatusResponseStatus.confirmed) {
-            onConfirmed();
+            completePolling();
+            unawaited(_completeChallenge());
             return;
           }
 
@@ -263,7 +297,7 @@ class ChallengeNotifier extends Notifier<AsyncState<ChallengeState>> {
     }
   }
 
-  void onConfirmed() {
+  void completePolling() {
     if (state.data.step != ChallengeStep.idle &&
         state.data.step != ChallengeStep.checking) {
       return;
@@ -275,8 +309,6 @@ class ChallengeNotifier extends Notifier<AsyncState<ChallengeState>> {
       data: state.data.copyWith(step: ChallengeStep.success),
       isLoading: false,
     );
-
-    ref.read(authProvider.notifier).setStep(AuthStep.accountCreated);
   }
 
   void expireChallenge() {
